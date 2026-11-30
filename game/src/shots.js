@@ -35,12 +35,14 @@ export function applyShot(state, name) {
     player.inventory = { wood: 5, stone: 2, berries: 2, fiber: 1, rawMeat: 1, cookedMeat: 2 };
     structures.push({ kind: 'campfire', x: player.x - 130, y: player.y + 60, hp: 999, builtAt: 0 });
     structures.push({ kind: 'wall', x: player.x + 210, y: player.y - 40, hp: 5, builtAt: 0 });
-    const wolfA = createWolf(player.x + 300, player.y - 120);
+    // One wolf at the firelight edge, close to the player and facing them;
+    // a second just behind, also inside the light. Both must read at a glance.
+    const wolfA = createWolf(player.x + 90, player.y - 90);
     wolfA.state = 'chase';
-    wolfA.angle = Math.PI;
-    const wolfB = createWolf(player.x - 320, player.y - 190);
+    wolfA.angle = Math.atan2(player.y - (player.y - 90), player.x - (player.x + 90));
+    const wolfB = createWolf(player.x - 60, player.y - 160);
     wolfB.state = 'stalk';
-    wolfB.angle = 0.4;
+    wolfB.angle = Math.atan2(player.y - (player.y - 160), player.x - (player.x - 60));
     state.wolves.push(wolfA, wolfB);
     state.bannerText = 'Night falls — wolves stir...';
     state.bannerTimer = 2.5;
@@ -77,14 +79,16 @@ export function applyShot(state, name) {
     player.facing = 0.9;
     player.inventory = { wood: 4, stone: 3, berries: 1, fiber: 2, rawMeat: 1, cookedMeat: 1 };
     structures.push({ kind: 'campfire', x: player.x - 180, y: player.y + 90, hp: 999, builtAt: 0 });
-    const wolf = createWolf(player.x + 62, player.y + 26);
+    // The lunging wolf is right next to the player, mid-lunge inside the
+    // firelight, facing them; the axe swing arc crosses it.
+    const wolf = createWolf(player.x + 58, player.y + 22);
     wolf.state = 'lunge';
     wolf.stateTimer = 0.2;
-    wolf.angle = Math.PI;
+    wolf.angle = Math.atan2(player.y - (player.y + 22), player.x - (player.x + 58));
     state.wolves.push(wolf);
-    const wolfB = createWolf(player.x - 260, player.y - 140);
+    const wolfB = createWolf(player.x - 220, player.y - 120);
     wolfB.state = 'chase';
-    wolfB.angle = 0.3;
+    wolfB.angle = Math.atan2(player.y - (player.y - 120), player.x - (player.x - 220));
     state.wolves.push(wolfB);
     state.bannerText = 'A wolf lunges!';
     state.bannerTimer = 2.0;

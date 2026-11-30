@@ -232,41 +232,89 @@ function drawWolves(ctx, wolves, state) {
     ctx.save();
     ctx.translate(wolf.x, wolf.y + bob);
     ctx.rotate(wolf.angle);
-    ctx.fillStyle = wolf.flash > 0 ? '#e8e8e8' : '#6f6f78';
-    // Body, head, ears, tail and legs — a grey shape you can tell apart at a glance.
+    // Bigger and lighter than before: at night a wolf must read at a
+    // glance, even on a shrunk contact sheet. Pale grey-brown coat with
+    // a dark outline against the dark ground, amber eyes that glow.
+    const S = 1.6;
+    ctx.scale(S, S);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#241d18';
+    const coat = wolf.flash > 0 ? '#f2e6c8' : '#b9a488';
+    const belly = wolf.flash > 0 ? '#f2e6c8' : '#cbb896';
+    const dark = '#241d18';
+    ctx.fillStyle = coat;
+    // Tail.
     ctx.beginPath();
-    ctx.ellipse(0, 0, 26, 13, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(26, -2, 12, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(30, -10);
-    ctx.lineTo(34, -20);
-    ctx.lineTo(38, -9);
+    ctx.moveTo(-22, -2);
+    ctx.quadraticCurveTo(-38, -10, -36, 6);
+    ctx.quadraticCurveTo(-28, 4, -22, 2);
     ctx.closePath();
     ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(-24, 0);
-    ctx.quadraticCurveTo(-38, -8, -36, 6);
-    ctx.quadraticCurveTo(-28, 4, -24, 0);
-    ctx.fill();
-    ctx.fillStyle = '#3c3c44';
+    ctx.stroke();
+    // Legs.
+    ctx.fillStyle = dark;
     ctx.fillRect(-16, 8, 5, 12);
     ctx.fillRect(-4, 8, 5, 12);
     ctx.fillRect(8, 8, 5, 12);
     ctx.fillRect(18, 6, 5, 12);
-    // Eyes glow at night so the threat reads before it arrives.
-    ctx.fillStyle = state.isNight ? '#ff5a3c' : '#ffd23e';
+    // Body, head and ears — a grey-brown shape you can tell apart at a glance.
+    ctx.fillStyle = coat;
     ctx.beginPath();
-    ctx.arc(28, -5, 2.5, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 26, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = belly;
+    ctx.beginPath();
+    ctx.ellipse(2, 5, 18, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.ellipse(26, -2, 12, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(28, -9);
+    ctx.lineTo(32, -21);
+    ctx.lineTo(37, -9);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(20, -10);
+    ctx.lineTo(23, -20);
+    ctx.lineTo(28, -10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Snout and nose.
+    ctx.fillStyle = belly;
+    ctx.beginPath();
+    ctx.ellipse(36, 0, 6, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = dark;
+    ctx.beginPath();
+    ctx.arc(41, -1, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Two glowing amber eyes — the first thing you spot in the dark.
+    ctx.fillStyle = '#ffb02e';
+    ctx.shadowColor = '#ff9a2a';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.arc(28, -6, 3.2, 0, Math.PI * 2);
+    ctx.arc(28, 1, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#241d18';
+    ctx.beginPath();
+    ctx.arc(29, -6, 1.4, 0, Math.PI * 2);
+    ctx.arc(29, 1, 1.4, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
     if (wolf.state === 'lunge') {
       ctx.strokeStyle = 'rgba(255,90,60,0.8)';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(wolf.x, wolf.y, 34, wolf.angle - 0.6, wolf.angle + 0.6);
+      ctx.arc(wolf.x, wolf.y, 54, wolf.angle - 0.6, wolf.angle + 0.6);
       ctx.stroke();
     }
   }
