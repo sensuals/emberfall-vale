@@ -56,3 +56,15 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `game/src/shots.js` | Deterministic `?shot=` screenshot staging |
 
 Built for the [make.fun best survival game bounty](https://make.fun/bounty/best-survival-game-20261130-2200). Original work — no copied game, art, or music.
+
+## Systems at a glance
+
+- Full day/night cycle with a clock (Day 1 09:35, Night 2 00:43), dawn and dusk light, and a five-night goal: survive five nights in the wilds.
+- Health and hunger readouts with numbers; hunger falls over time, eating berries or cooked meat restores it, resting in a shelter heals.
+- Gathering: chop pines for wood, mine rocks for stone, pick berry bushes (they regrow), cut grass for fiber.
+- Inventory bar with six slots: Wood, Stone, Berries, Fiber, Raw Meat, Cooked.
+- Building with a recipe menu and ghost preview: Campfire (light, warmth, cooks meat), Wooden Wall (blocks wolves), Shelter (rest inside to heal), Torch (carry light with you).
+- Cooking: raw meat cooked at a campfire becomes cooked meat.
+- Threats: wolves stalk, chase and lunge at night; firelight and walls hold them back, the axe swing fights them off. Banners announce nightfall and lunges.
+- A procedural vale with a pond, pines, rocks, berry bushes, grass and flowers; keyboard and mouse play (WASD move, Click/E gather, Q eat, C cook by fire, B build, Shift sprint, Esc pause).
+- Sound effects, hurt flash, swing arcs and a calm-to-danger status line ("The vale is calm", "Warm by the fire").

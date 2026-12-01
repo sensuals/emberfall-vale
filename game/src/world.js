@@ -23,7 +23,7 @@ export function createWorld(seed = 20261130) {
     distanceBetween(x, y, CONFIG.pond.x, CONFIG.pond.y) > CONFIG.pond.rx + margin;
   const clearOfSpawn = (x, y) => distanceBetween(x, y, CONFIG.worldWidth / 2, CONFIG.worldHeight / 2) > 170;
 
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 115; i++) {
     const x = rangeRandom(rng, 80, CONFIG.worldWidth - 80);
     const y = rangeRandom(rng, 80, CONFIG.worldHeight - 80);
     if (!clearOfPond(x, y, 60) || !clearOfSpawn(x, y)) continue;
@@ -50,7 +50,7 @@ export function createWorld(seed = 20261130) {
     });
   }
 
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 36; i++) {
     const x = rangeRandom(rng, 120, CONFIG.worldWidth - 120);
     const y = rangeRandom(rng, 120, CONFIG.worldHeight - 120);
     if (!clearOfPond(x, y, 40) || !clearOfSpawn(x, y)) continue;
@@ -64,7 +64,7 @@ export function createWorld(seed = 20261130) {
     });
   }
 
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 160; i++) {
     const x = rangeRandom(rng, 60, CONFIG.worldWidth - 60);
     const y = rangeRandom(rng, 60, CONFIG.worldHeight - 60);
     if (!clearOfPond(x, y, 20)) continue;
@@ -77,7 +77,7 @@ export function createWorld(seed = 20261130) {
     });
   }
 
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 100; i++) {
     const x = rangeRandom(rng, 70, CONFIG.worldWidth - 70);
     const y = rangeRandom(rng, 70, CONFIG.worldHeight - 70);
     if (!clearOfPond(x, y, 20)) continue;
